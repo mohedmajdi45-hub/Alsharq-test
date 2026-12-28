@@ -29,7 +29,7 @@ window.fetch = async function(url, init){
   if(typeof url !== 'string' || !url.startsWith(DB)) return rawFetch(url, init);
   await ensure();
   const res = await rawFetch(withAuth(url), init);
-  const write = init && init.method && init.method !== 'GET';
+  const write = init && init.method && init.method !== 'GET' && !init.quiet;
   if(write && !res.ok){
     if(window.showToast) window.showToast('⛔ السيرفر رفض العملية (مفيش صلاحية أو اليوم معتمد)');
     const e = new Error('rejected ' + res.status); e.rejected = true; throw e;
@@ -73,7 +73,7 @@ async function start(){
   if(S.role === 'staff'){
     const u = new URL(location.href); u.searchParams.delete('view'); history.replaceState(null,'',u);
     const st = document.createElement('style');
-    st.textContent = '#btn-approve-day,#btn-clear,#hm-switch-mode,#btn-share-mgr{display:none!important}';
+    st.textContent = 'a[href^="index.html"],#btn-approve-day,#btn-clear,#hm-switch-mode,#btn-share-mgr{display:none!important}';
     document.head.appendChild(st);
   }
   window.FB_ROLE = S.role;
@@ -81,7 +81,11 @@ async function start(){
   document.querySelectorAll('script[type="text/x-app"]').forEach(old => {
     const n = document.createElement('script'); n.textContent = old.textContent; document.body.appendChild(n);
   });
-  document.getElementById('p1-gate').remove();
+  await new Promise(r => setTimeout(r, 900));   // استنى الشاشة تترسم
+  document.documentElement.classList.add('p1-ready');
+  const gate = document.getElementById('p1-gate');
+  gate.style.transition = 'opacity .25s'; gate.style.opacity = '0';
+  setTimeout(() => gate.remove(), 260);
   const out = document.createElement('button');
   out.textContent = 'خروج';
   out.style.cssText = 'position:fixed;bottom:150px;left:12px;z-index:9999;background:#4B2A7B;color:#fff;border:0;border-radius:99px;padding:8px 16px';
@@ -117,10 +121,14 @@ g.innerHTML = '<form style="background:#fff;color:#222;border-radius:16px;paddin
   '<button style="padding:11px;background:#4B2A7B;color:#fff;border:0;border-radius:10px">دخول</button><small id="p1-err" style="color:#c00"></small></form>';
 document.body.appendChild(g);
 const err = g.querySelector('#p1-err');
+const form = g.querySelector('form');
+const wait = document.createElement('b');
+wait.textContent = 'جاري التحميل...'; wait.style.cssText = 'color:#fff;display:none'; g.appendChild(wait);
+const splash = on => { form.style.display = on ? 'none' : 'grid'; wait.style.display = on ? 'block' : 'none'; };
 g.querySelector('form').onsubmit = async e => {
   e.preventDefault(); err.textContent = 'لحظة...';
-  try{ await login(g.querySelector('#p1-id').value.trim(), g.querySelector('#p1-pw').value); await start(); }
-  catch(x){ err.textContent = x.message; }
+  try{ await login(g.querySelector('#p1-id').value.trim(), g.querySelector('#p1-pw').value); splash(true); await start(); }
+  catch(x){ splash(false); err.textContent = x.message; }
 };
 
 // لو داخل قبل كده على نفس الجهاز
@@ -128,7 +136,8 @@ g.querySelector('form').onsubmit = async e => {
   if(C.apiKey.startsWith('PUT_')){ err.textContent = 'افتح config.js وحط بيانات المشروع'; return; }
   try{ S = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
   if(!S) return;
-  try{ await ensure(); }catch(e){ if(PAGE === 'index') return; }
-  start().catch(x => err.textContent = x.message);
+  splash(true);
+  try{ await ensure(); }catch(e){ if(PAGE === 'index'){ splash(false); return; } }
+  start().catch(x => { splash(false); err.textContent = x.message; });
 })();
 })();

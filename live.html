@@ -445,7 +445,7 @@ button,input{font-family:inherit}
 .em-inp{width:58px;padding:5px 6px;border-radius:8px;border:1.2px solid #D8CBEF;background:#fff;color:#2D1B4E;font-family:inherit;font-size:14px;font-weight:800;text-align:center}
 
 </style>
-</head>
+<style>html:not(.p1-ready){background:#4B2A7B}html:not(.p1-ready) body>*:not(#p1-gate){visibility:hidden!important}</style></head>
 <body>
 
 <header class="topbar">
@@ -802,9 +802,14 @@ async function flushQueue(){
   for(const path of keys){
     try{
       const res = await fetch(`${FB_DB}${path}.json`, {
-        method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(q[path])
+        method:'PUT', quiet:true, headers:{'Content-Type':'application/json'}, body:JSON.stringify(q[path])
       });
       if(res.ok) delete q[path];
+      else if(res.status === 401){
+        const k = 'alsharq_rejected_queue';
+        const old = JSON.parse(localStorage.getItem(k) || '{}'); old[path] = q[path];
+        localStorage.setItem(k, JSON.stringify(old)); delete q[path];
+      }
     }catch(e){ if(e.rejected) continue; break; }
   }
   try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); }catch(e){}
@@ -916,7 +921,7 @@ async function setDayStatus(status){
     await fetch(`${FB_DB}/liveReport/${curDate}/meta.json`, {
       method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(patch)
     });
-    showToast(status==='submitted' ? 'تم تسليم الجرد للإدارة' : 'تم اعتماد جرد اليوم');
+    showToast(status==='approved' ? 'تم اعتماد جرد اليوم' : (window.FB_ROLE==='admin' ? 'اليوم مفتوح للتعديل' : 'تم تسليم الجرد للإدارة'));
   }catch(e){
     showToast('تم التحديث محلياً (أوفلاين)');
   }
@@ -984,7 +989,7 @@ function startLiveStream(){
           } else if(p === '/requests'){
             requests = (d && typeof d==='object') ? d : {};
           } else if(p === '/meta'){
-            dayMeta = (d && typeof d==='object') ? d : {};
+            dayMeta = ev.type === 'patch' ? {...dayMeta, ...d} : ((d && typeof d==='object') ? d : {});
           } else if(p === '/meta/doneSecs'){
             dayMeta.doneSecs = (d && typeof d === 'object') ? d : {};
           } else if(p.startsWith('/meta/doneSecs/')){
@@ -1002,6 +1007,14 @@ function startLiveStream(){
           renderPulse();
           renderKPIsAndChips();
           if(curMode === 'mgr') renderMgrView();
+          else if(p === '/' || p.startsWith('/requests')){
+            const a = document.activeElement;
+            if(a && a.tagName === 'INPUT' && a.closest('#cards')){
+              updateVisibleCardsValues();
+              a.addEventListener('blur', () => setTimeout(renderAll, 50), {once:true});
+              if(p !== '/') showToast('📣 فيه تحديث في طلبات الإدارة');
+            } else renderCards();
+          }
           else updateVisibleCardsValues();
         }catch(e){}
       };
@@ -1146,6 +1159,7 @@ function renderPulse(){
   const pill = $('#day-status-pill');
   const status = dayMeta.status || 'open';
   pill.className = 'status-pill ' + status;
+  $('#btn-approve-day').textContent = status==='approved' ? '🔓 إلغاء الاعتماد' : '🔒 اعتماد اليوم';
   pill.textContent = status==='approved' ? '🔒 معتمد' : (status==='submitted' ? '✅ تم تسليم الجرد' : '⏳ قيد الجرد');
 }
 
@@ -2029,7 +2043,10 @@ $('#btn-wa-short').addEventListener('click', async () => {
 });
 $('#btn-pull-yday').addEventListener('click', pullFromYesterday);
 $('#btn-submit-day').addEventListener('click', () => setDayStatus('submitted'));
-$('#btn-approve-day').addEventListener('click', () => requireAdminPass('🔒 اعتماد اليوم', 'أدخل كلمة سر الداشبورد لاعتماد جرد اليوم', () => setDayStatus('approved')));
+$('#btn-approve-day').addEventListener('click', () => requireAdminPass('', '', () => {
+  if(dayMeta.status !== 'approved') setDayStatus('approved');
+  else if(confirm('تلغي اعتماد اليوم وتفتحه للتعديل؟')) setDayStatus('submitted');
+}));
 $('#btn-refresh').addEventListener('click', () => pullDay(false));
 $('#btn-share-mgr').addEventListener('click', async () => {
   const u = new URL(location.href); u.searchParams.set('view','mgr');
