@@ -2062,7 +2062,7 @@ $('#btn-wa-short').addEventListener('click', async () => {
 $('#btn-pull-yday').addEventListener('click', pullFromYesterday);
 $('#btn-submit-day').addEventListener('click', () => setDayStatus('submitted'));
 $('#btn-approve-day').addEventListener('click', () => requireAdminPass('', '', () => {
-  if(dayMeta.status !== 'approved') setDayStatus('approved');
+  if(dayMeta.status !== 'approved'){ if(confirm('متأكد من اعتماد اليوم؟ الموظف مش هيقدر يعدّل بعده.')) setDayStatus('approved'); }
   else if(confirm('تلغي اعتماد اليوم وتفتحه للتعديل؟')) setDayStatus('submitted');
 }));
 $('#btn-refresh').addEventListener('click', () => pullDay(false));
