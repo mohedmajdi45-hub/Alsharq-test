@@ -845,10 +845,16 @@ async function pushItem(key){
   const payload = {o:rec.o??'', r:rec.r??'', t:rec.t??'', e:rec.e??'', ts, name:it?.name||'', sec:it?.sec||''};
   if(Array.isArray(rec.batches) && rec.batches.length) payload.batches = rec.batches;
   if(Array.isArray(rec.endBatches) && rec.endBatches.length) payload.endBatches = rec.endBatches;
+  const isStaff = window.FB_ROLE === 'staff';
+  if(isStaff){ payload.by = window.FB_NAME; payload.byTs = ts; }
+  else if(rec.by){ payload.by = rec.by; payload.byTs = rec.byTs; }
   entries[key] = payload;
-  dayMeta = {...dayMeta, lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts, status:dayMeta.status==='approved'?'approved':(dayMeta.status||'open')};
+  const last = isStaff ? {lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts, lastBy:window.FB_NAME} : {};
+  dayMeta = {...dayMeta, ...last, status:dayMeta.status==='approved'?'approved':(dayMeta.status||'open')};
   saveLocal();
   renderPulse();
+  const cd = document.querySelector(`.card[data-key="${cssEsc(key)}"]`);
+  if(cd) paintBy(cd);
   inFlightItems[key] = ts;
   setSyncState('saving', 'جاري الحفظ…');
   try{
@@ -856,9 +862,9 @@ async function pushItem(key){
       fetch(`${FB_DB}/liveReport/${curDate}/items/${key}.json`, {
         method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
       }),
-      fetch(`${FB_DB}/liveReport/${curDate}/meta.json`, {
-        method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({lastItem:it?.name||'', lastSec:it?.sec||'', lastTs:ts})
-      })
+      isStaff ? fetch(`${FB_DB}/liveReport/${curDate}/meta.json`, {
+        method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(last)
+      }) : null
     ]);
     if(!r1.ok) throw new Error('HTTP ' + r1.status);
     if(inFlightItems[key] === ts) delete inFlightItems[key];
@@ -1154,7 +1160,7 @@ function renderPulse(){
     if(fit){ lSec = fit.sec; if(!lName) lName = fit.name; if(!lTs) lTs = bestTs; }
   }
   $('#pulse-last-txt').textContent = lName
-    ? `آخر تعديل: ${lName}${lSec ? ' ('+lSec+')' : ''} — ${fmtAgo(lTs)}`
+    ? `آخر تعديل: ${lName}${lSec ? ' ('+lSec+')' : ''} — ${dayMeta.lastBy ? dayMeta.lastBy + ' · ' + fmtClock(lTs) : fmtAgo(lTs)}`
     : 'لا يوجد تعديلات بعد';
   const pill = $('#day-status-pill');
   const status = dayMeta.status || 'open';
@@ -1774,7 +1780,17 @@ function updateSingleCard(key){
   const _expSlot = card.querySelector('.exp-slot');
   if(_expSlot) _expSlot.innerHTML = expBarHtml(it, entries[key]);
   card.querySelector('.badge-slot').innerHTML = c.diag.label ? `<span class="badge ${c.diag.cls}">${c.diag.label}</span>` : '';
+  paintBy(card);
   card.querySelector('.warn-slot').innerHTML = c.invalid ? `<div class="warn-line">⚠️ جرد آخر اليوم أكبر من المتاح — راجع الرقم!</div>` : '';
+}
+
+function fmtClock(ts){ return new Date(ts).toLocaleTimeString('ar-EG',{hour:'numeric', minute:'2-digit'}); }
+function paintBy(card){
+  const r = entries[card.dataset.key];
+  let el = card.querySelector('.by-line');
+  if(!r || !r.by){ if(el) el.remove(); return; }
+  if(!el){ el = document.createElement('div'); el.className = 'by-line'; el.style.cssText = 'font-size:11px;opacity:.7;margin-top:6px'; card.appendChild(el); }
+  el.textContent = `✏️ ${r.by} · ${fmtClock(r.byTs)}`;
 }
 
 function updateVisibleCardsValues(){
@@ -1787,6 +1803,7 @@ function updateVisibleCardsValues(){
       if(inp && inp !== active) inp.value = rec[f] ?? '';
     });
     updateSingleCard(k);
+    paintBy(card);
   });
 }
 
@@ -1800,6 +1817,7 @@ function renderAll(){
   }else{
     renderCards();
   }
+  $$('#cards .card').forEach(paintBy);
 }
 
 function escHtml(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
