@@ -99,6 +99,11 @@ async function start(){
     sessionStorage.clear(); location.reload();
   };
   document.body.appendChild(out);
+  const extra = S.role === 'staff' ? ['🔑 كلمة المرور', passwordPanel] : (PAGE === 'index' ? ['👥 المستخدمين', usersPanel] : null);
+  if(extra){
+    const b = el('button','position:fixed;bottom:196px;left:12px;z-index:9999;background:#4B2A7B;color:#fff;border:0;border-radius:99px;padding:8px 16px', extra[0]);
+    b.onclick = extra[1]; document.body.appendChild(b);
+  }
 }
 
 async function login(id, pass){
@@ -115,6 +120,114 @@ async function login(id, pass){
   clearTimeout(timer); timer = setTimeout(() => refresh().catch(()=>{}), (d.expiresIn - 300) * 1000);
 }
 
+
+// ===== أنيميشن =====
+const css = document.createElement('style');
+css.textContent = `@keyframes p1up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes p1pop{from{opacity:0;transform:scale(.5) rotate(-8deg)}70%{transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes p1float{50%{transform:translateY(-8px)}}
+@keyframes p1pulse{50%{transform:scale(1.12)}}
+@keyframes p1spin{to{transform:rotate(360deg)}}
+@keyframes p1shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#p1-gate img{animation:p1pop .7s both,p1float 3s ease-in-out .7s infinite}
+#p1-gate form{animation:p1up .6s .15s both}
+#p1-gate.p1-busy img{animation:p1pulse 1s ease-in-out infinite}
+#p1-gate .p1-spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:p1spin .8s linear infinite}
+#p1-gate form.p1-bad{animation:p1shake .35s}
+@media (prefers-reduced-motion:reduce){#p1-gate *{animation:none!important}#p1-gate .p1-spin{animation:p1spin 1.5s linear infinite!important}}`;
+document.head.appendChild(css);
+
+// ===== أدوات المستخدمين =====
+const IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:';
+async function idApi(op, body){
+  const r = await rawFetch(IDT + op + '?key=' + C.apiKey, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  const d = await r.json();
+  if(!r.ok) throw new Error((d.error && d.error.message) || 'خطأ');
+  return d;
+}
+const put = (path, val) => window.fetch(DB + path + '.json', {method: val === null ? 'DELETE' : 'PUT', quiet:false, body: val === null ? undefined : JSON.stringify(val)});
+const el = (tag, style, text) => { const e = document.createElement(tag); if(style) e.style.cssText = style; if(text) e.textContent = text; return e; };
+const FIELD = 'padding:12px;border-radius:10px;border:1px solid #d9cdee;background:#f7f4fc;color:#2a1a45;font:inherit;width:100%;box-sizing:border-box';
+const BTN = 'padding:12px;border:0;border-radius:10px;background:#4B2A7B;color:#fff;font:inherit;font-weight:700';
+function field(ph, type){ const i = el('input', FIELD); i.placeholder = ph; i.type = type || 'text'; i.autocomplete = 'off'; return i; }
+function sheet(title){
+  const bg = el('div','position:fixed;inset:0;z-index:99998;background:rgba(20,5,45,.6);display:flex;align-items:flex-end;justify-content:center;direction:rtl');
+  const box = el('div','background:#fff;color:#2a1a45;width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;display:grid;gap:10px');
+  const x = el('button', BTN + ';background:#eee;color:#333', 'إغلاق'); x.onclick = () => bg.remove();
+  const msg = el('small','text-align:center;min-height:18px');
+  box.append(el('b','font-size:18px', title)); bg.appendChild(box); document.body.appendChild(bg);
+  return {box, msg, x, say(t, ok){ msg.textContent = t; msg.style.color = ok ? '#0a7a3b' : '#c00'; }};
+}
+
+async function usersPanel(){
+  const p = sheet('👥 المستخدمين');
+  const id = field('رقم المستخدم (مثلاً 103)'), name = field('الاسم'), pw = field('كلمة المرور (6 حروف على الأقل)');
+  const role = el('select', FIELD);
+  [['staff','موظف: الجرد والرد على الطلبات'],['admin','إدارة: كل الصلاحيات']].forEach(([v,t]) => { const o = el('option','',t); o.value = v; role.appendChild(o); });
+  const add = el('button', BTN, '➕ إضافة مستخدم'), list = el('div','display:grid;gap:8px');
+  p.box.append(id, name, pw, role, add, p.msg, el('b','','المستخدمين الحاليين'), list, p.x);
+  async function load(){
+    const [roles, names, ids] = await Promise.all(['/roles','/names','/userIds'].map(k => getJSON(k + '.json')));
+    list.textContent = '';
+    Object.entries(roles || {}).forEach(([uid, r]) => {
+      const row = el('div','display:flex;gap:8px;align-items:center;border:1px solid #e5dcf5;border-radius:10px;padding:10px');
+      row.appendChild(el('span','flex:1', ((names||{})[uid] || 'بدون اسم') + ' · ' + ((ids||{})[uid] || '—') + ' · ' + (r === 'admin' ? 'إدارة' : 'موظف')));
+      if(uid !== S.uid){
+        const off = el('button', BTN + ';background:#b3261e;padding:8px 12px', 'إيقاف');
+        off.onclick = async () => { if(!confirm('توقف المستخدم ده؟')) return; try{ await put('/roles/' + uid, null); await load(); p.say('اتوقف', true); }catch(e){ p.say('ما نفعش: راجع الـ Rules'); } };
+        row.appendChild(off);
+      }
+      list.appendChild(row);
+    });
+  }
+  add.onclick = async () => {
+    const i = id.value.trim(), n = name.value.trim(), w = pw.value;
+    if(!/^[0-9A-Za-z]+$/.test(i)) return p.say('رقم المستخدم أرقام أو حروف إنجليزي بس');
+    if(!n) return p.say('اكتب الاسم');
+    if(w.length < 6) return p.say('كلمة المرور 6 حروف على الأقل');
+    add.disabled = true; p.say('لحظة...', true);
+    const body = {email: i + '@' + C.emailDomain, password: w, returnSecureToken: true};
+    try{
+      let d;
+      try{ d = await idApi('signUp', body); }
+      catch(e){
+        if(e.message !== 'EMAIL_EXISTS') throw e;
+        // مستخدم قديم: يرجع بنفس كلمة مروره
+        d = await idApi('signInWithPassword', body).catch(() => { throw new Error('الرقم ده مستخدم بكلمة مرور تانية'); });
+      }
+      if(d.localId === S.uid) throw new Error('ده حسابك إنت');
+      await put('/names/' + d.localId, n); await put('/userIds/' + d.localId, i); await put('/roles/' + d.localId, role.value);
+      id.value = name.value = pw.value = ''; await load(); p.say('✅ المستخدم اتضاف', true);
+    }catch(e){
+      p.say(/ADMIN_ONLY|OPERATION_NOT_ALLOWED/.test(e.message) ? 'فعّل Enable create من إعدادات Authentication' : e.rejected ? 'راجع الـ Rules' : e.message);
+    }
+    add.disabled = false;
+  };
+  load().catch(() => p.say('ما قدرتش أقرا المستخدمين: راجع الـ Rules'));
+}
+
+function passwordPanel(){
+  const p = sheet('🔑 تغيير كلمة المرور');
+  const old = field('كلمة المرور الحالية','password'), a = field('كلمة المرور الجديدة','password'), b = field('اكتب الجديدة تاني','password');
+  const save = el('button', BTN, 'حفظ');
+  p.box.append(old, a, b, save, p.msg, p.x);
+  save.onclick = async () => {
+    if(a.value.length < 6) return p.say('6 حروف على الأقل');
+    if(a.value !== b.value) return p.say('الكلمتين مش زي بعض');
+    save.disabled = true; p.say('لحظة...', true);
+    try{
+      if(!S.id) throw new Error('اعمل خروج وادخل تاني الأول');
+      const cur = await idApi('signInWithPassword', {email: S.id + '@' + C.emailDomain, password: old.value, returnSecureToken: true})
+        .catch(() => { throw new Error('كلمة المرور الحالية غلط'); });
+      const d = await idApi('update', {idToken: cur.idToken, password: a.value, returnSecureToken: true});
+      token = d.idToken; S.rt = d.refreshToken; expires = Date.now() + d.expiresIn * 1000;
+      localStorage.setItem(KEY, JSON.stringify(S));
+      old.value = a.value = b.value = ''; p.say('✅ كلمة المرور اتغيرت', true);
+    }catch(e){ p.say(e.message); }
+    save.disabled = false;
+  };
+}
+
 const g = document.createElement('div');
 g.id = 'p1-gate';
 g.style.cssText = 'position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#3b1f63,#4B2A7B 45%,#7448b0);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:18px;direction:rtl;font-family:inherit;color:#fff';
@@ -127,16 +240,16 @@ g.innerHTML = '<div style="text-align:center"><img alt="" src="data:image/png;ba
 document.body.appendChild(g);
 const err = g.querySelector('#p1-err');
 const form = g.querySelector('form');
-const wait = document.createElement('b');
-wait.textContent = 'جاري التحميل...'; wait.style.cssText = 'color:#fff;display:none'; g.appendChild(wait);
-const splash = on => { form.style.display = on ? 'none' : 'grid'; wait.style.display = on ? 'block' : 'none'; };
+const wait = document.createElement('div');
+wait.className = 'p1-spin'; wait.style.cssText = 'color:#fff;display:none'; g.appendChild(wait);
+const splash = on => { g.classList.toggle('p1-busy', on); form.style.display = on ? 'none' : 'grid'; wait.style.display = on ? 'block' : 'none'; };
 g.querySelector('form').onsubmit = async e => {
   e.preventDefault(); err.textContent = 'لحظة...';
   try{ await login(g.querySelector('#p1-id').value.trim(), g.querySelector('#p1-pw').value); splash(true);
     // المدير يفتح على الداشبورد
     if(PAGE === 'live' && S.role === 'admin' && !location.search.includes('view=mgr')){ location.replace('index.html'); return; }
     await start(); }
-  catch(x){ splash(false); err.textContent = x.message; }
+  catch(x){ splash(false); err.textContent = x.message; form.classList.remove('p1-bad'); void form.offsetWidth; form.classList.add('p1-bad'); }
 };
 
 // لو داخل قبل كده على نفس الجهاز
