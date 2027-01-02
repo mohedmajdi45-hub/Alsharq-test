@@ -1199,21 +1199,21 @@ html[data-p1="index"] .over-tgt{unicode-bidi:isolate;direction:ltr;display:inlin
 /* ---------- الهيدر 57px (طبيعي) — منثبّتش تحته على طول ---------- */
 html[data-p1="live"] .topbar{min-height:57px}
 
-/* ---------- مجموعتان مثبتتان: البحث فوق، الفلاتر + ترويسة القسم تحته ---------- */
-html[data-p1="live"] #entry-view .entry-pin{
-  position:sticky; z-index:30;
-  margin:0 -12px; padding:0 12px;
-  background:var(--bg);
+/* ---------- فوق: خانة بحث واحدة نضيفة، وتحتها صف الفلاتر على طول ---------- */
+html[data-p1="live"] #entry-view .search-box{
+  height:44px;padding:0 13px;border-radius:14px;margin:0 0 10px;
+  background:var(--card);border:1px solid var(--ln);
+  box-shadow:0 1px 2px rgba(42,19,80,.04);
 }
-html[data-p1="live"] #entry-view .entry-pin-top{top:57px;height:56px;padding:6px 12px 8px;z-index:34}
-html[data-p1="live"] #entry-view .entry-pin-bot{
-  top:113px;padding-bottom:3px;z-index:31;
-  border-bottom:1px solid var(--ln);
-  box-shadow:0 16px 22px -22px rgba(42,19,80,.65);
-}
-html[data-p1="live"] #entry-view .entry-pin-top .search-box{margin-bottom:0}
-html[data-p1="live"] #entry-view .search-box{height:42px;padding:0 12px;border-radius:13px;margin-bottom:8px}
 html[data-p1="live"] #entry-view .search-box input{font-size:13px;font-weight:600}
+html[data-p1="live"] #entry-view .filter-row{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  margin:0 0 10px;padding:0 0 2px;
+  background:transparent;border:0;box-shadow:none;
+  column-gap:6px;row-gap:0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+html[data-p1="live"] #entry-view .filter-row::-webkit-scrollbar{display:none}
 html[data-p1="live"] #entry-view .sec-trigger-row{margin-bottom:8px;gap:7px}
 html[data-p1="live"] #entry-view .sec-trigger{height:36px;padding:0 12px;font-size:12.5px;font-weight:700;border-radius:12px}
 html[data-p1="live"] #entry-view .cmp-btn{height:36px;padding:0 10px;font-size:11.5px;border-radius:12px}
@@ -1264,18 +1264,16 @@ html[data-p1="live"] #entry-view .sec-meta{
 }
 html[data-p1="live"] #entry-view .sec-done-btn{flex:0 0 auto;font-size:10.5px;padding:4px 10px}
 
-/* الموبايل: الكتلة المثبتة تبقى رفيعة — سطر واحد لكل حاجة */
+/* الموبايل: نفس الترتيب، بمسافات أرفع */
 @media(max-width:599px){
-  html[data-p1="live"] #entry-view .entry-pin-top{height:46px;padding:6px 12px 6px}
-  html[data-p1="live"] #entry-view .entry-pin-bot{top:103px;padding-bottom:2px}
-  html[data-p1="live"] #entry-view .search-box{height:34px;padding:0 10px;border-radius:12px}
+  html[data-p1="live"] #entry-view .search-box{height:42px;padding:0 11px;border-radius:13px;margin-bottom:9px}
   html[data-p1="live"] #entry-view .search-box input{font-size:12.5px}
+  html[data-p1="live"] #entry-view .filter-row{margin-bottom:9px}
   html[data-p1="live"] #entry-view .sec-trigger-row{margin-bottom:6px}
   html[data-p1="live"] #entry-view .sec-trigger,
   html[data-p1="live"] #entry-view .cmp-btn{height:32px;font-size:11.5px}
   html[data-p1="live"] #entry-view .sec-mini-bar{height:3px;margin:0 2px 6px}
-  html[data-p1="live"] #entry-view .filter-row{margin-bottom:0;padding:1px 0 3px}
-  html[data-p1="live"] #entry-view .fchip{font-size:9.5px;padding:3px 7px;line-height:14px}
+  html[data-p1="live"] #entry-view .fchip{font-size:10px;padding:4px 9px;line-height:14px;flex:0 0 auto}
   html[data-p1="live"] #entry-view .sec-head{
     flex-wrap:nowrap;gap:6px;padding:5px 2px 4px;
   }
@@ -1302,7 +1300,7 @@ html[data-p1="live"] #entry-view .card{
   padding:12px 13px 11px;
   background-image:linear-gradient(to left, var(--st-bg), transparent 46%);
   box-shadow:var(--sh);
-  scroll-margin-top:190px;
+  scroll-margin-top:16px;
 }
 
 /* الحالة المشتقة من التطبيق نفسه (مش كنترول جديد) */
@@ -1443,9 +1441,10 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
   .ord-up{width:100%;justify-content:center}
 }
 
-#ord-chip-row{max-width:1080px;margin:8px auto 0;padding:0 12px}
-.ord-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--card);color:var(--p);font:inherit;font-size:12px;font-weight:800;padding:8px 14px;border-radius:99px;cursor:pointer;box-shadow:var(--sh)}
-.ord-chip.warn{background:rgba(190,74,63,.10);border-color:rgba(190,74,63,.4);color:#BE4A3F}
+#ord-chip-row{max-width:1080px;margin:6px auto 0;padding:0 12px;display:flex;justify-content:flex-start}
+.ord-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--card);color:var(--p);font:inherit;font-size:11.5px;font-weight:800;line-height:1.5;padding:6px 12px;border-radius:99px;cursor:pointer;box-shadow:none}
+.ord-chip.warn{background:rgba(200,154,46,.12);border-color:rgba(200,154,46,.38);color:#8A6A1E}
+[data-theme="dark"] .ord-chip.warn{background:rgba(200,154,46,.16);border-color:rgba(200,154,46,.4);color:#E3B341}
 .ord-up-sm{padding:8px 12px;font-size:12px;border-radius:99px;background:var(--bg-2);color:var(--p);border:1px solid var(--ln)}
 [data-theme="dark"] .ord-up-sm{color:var(--p)}
 .ord-up-big{margin-top:12px;padding:14px 22px;font-size:14px;border-radius:14px}
@@ -1556,24 +1555,12 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
 
   <!-- ENTRY VIEW -->
   <section id="entry-view">
-    <div class="entry-pin entry-pin-top">
     <div class="search-box">
       <span>🔎</span>
       <input type="search" id="q" placeholder="ابحث باسم أي صنف (مثلاً: دوناتس، مولتن، كونو…)">
       <button type="button" class="search-clear" id="q-clr" hidden>✕</button>
     </div>
 
-    </div>
-    <div class="sec-trigger-row">
-      <button type="button" class="sec-trigger" id="btn-open-drawer">
-        <span class="st-l"><span>☰</span><span id="trig-sec-name">الأقسام</span></span>
-        <span class="st-r" id="trig-sec-cnt">▾</span>
-      </button>
-      <button type="button" class="cmp-btn" id="btn-compact" title="تبديل العرض المضغوط">⊞ مضغوط</button>
-    </div>
-    <div class="sec-mini-bar"><i id="cur-sec-prog" style="width:0%"></i></div>
-
-    <div class="entry-pin entry-pin-bot">
     <div class="filter-row" id="flt-chips">
       <button type="button" class="fchip act" data-f="all">الكل</button>
       <button type="button" class="fchip" data-f="req">📣 مطلوب تعزيز</button>
@@ -1588,6 +1575,16 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
     <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
     </div>
 
+
+    <div class="sec-trigger-row">
+      <button type="button" class="sec-trigger" id="btn-open-drawer">
+        <span class="st-l"><span>☰</span><span id="trig-sec-name">الأقسام</span></span>
+        <span class="st-r" id="trig-sec-cnt">▾</span>
+      </button>
+      <button type="button" class="cmp-btn" id="btn-compact" title="تبديل العرض المضغوط">⊞ مضغوط</button>
+    </div>
+    <div class="sec-mini-bar"><i id="cur-sec-prog" style="width:0%"></i></div>
+
     <div class="sec-head">
       <h2 id="cur-sec-title">—</h2>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -1596,7 +1593,6 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
       </div>
     </div>
 
-    </div>
     <div class="cards" id="cards"></div>
   </section>
 </main>
@@ -4047,12 +4043,14 @@ function ordGroup(parsed){
   'use strict';
   var FDB='';
   try{ FDB=(typeof FB_DB!=='undefined'&&FB_DB)?FB_DB:(window.fbDbUrl?window.fbDbUrl():''); }catch(e){}
-  var S={ date:null, meta:null, o:{}, prev:{}, loaded:false, open:{}, q:'', filter:'all', tab:'inv', es:null, poll:null, warn:'' };
+  var S={ date:null, meta:null, o:{}, prev:{}, loaded:false, open:{}, q:'', filter:'all', tab:'inv', es:null, poll:null, warn:'', err:'', conf:null };
   function $(s,r){ return (r||document).querySelector(s); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   function curD(){ try{ return (typeof curDate!=='undefined'&&curDate)?curDate:($('#live-date')&&$('#live-date').value)||''; }catch(e){ return ($('#live-date')&&$('#live-date').value)||''; } }
   function isMgr(){ try{ return (typeof curMode!=='undefined'&&curMode)==='mgr'; }catch(e){ return false; } }
-  function brKey(){ try{ return window.FB_BRANCH||'sharq'; }catch(e){ return 'sharq'; } }
+  function acctBr(){ try{ return window.FB_BRANCH||'sharq'; }catch(e){ return 'sharq'; } }
+  function brKey(){ try{ return window.__ordBr||acctBr(); }catch(e){ return 'sharq'; } }
+  function brNameKey(k){ return k==='zahraa'?'الزهراء':'الشرق'; }
   function brKeyOf(name){ var t=String(name||''); if(/زهر/.test(t)) return 'zahraa'; if(/شرق/.test(t)) return 'sharq'; return brKey(); }
   function lsk(d){ return 'alsharq_ord_v2_'+brKey()+'_'+d; }
   function loadLocal(d){ try{ return JSON.parse(localStorage.getItem(lsk(d))||'null'); }catch(e){ return null; } }
@@ -4063,6 +4061,22 @@ function ordGroup(parsed){
   }
   function hm(ts){ try{ var d=new Date(ts), h=d.getHours(), m=d.getMinutes(); return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'ص':'م'); }catch(e){ return ''; } }
   function dmy(ts){ try{ var d=new Date(ts); return d.getDate()+'/'+(d.getMonth()+1); }catch(e){ return ''; } }
+  function reason(status){
+    if(status===401||status===403) return 'صلاحيات مرفوضة على نود orders ('+status+') — ده مش اعتماد يوم، ده سطر الـRules الناقص';
+    if(status===404) return 'المسار مش موجود (404)';
+    return 'السيرفر رفض العملية (HTTP '+status+')';
+  }
+  function fail(msg){
+    S.err=msg;
+    try{ if(S.conf){ S.o=JSON.parse(JSON.stringify(S.conf.o||{})); S.meta=S.conf.meta||null; } }catch(e){}
+    saveLocal(); render(); toastSafe(msg);
+  }
+  function okConf(){ S.conf={ o:JSON.parse(JSON.stringify(S.o)), meta:S.meta?JSON.parse(JSON.stringify(S.meta)):null }; S.err=''; }
+  async function put(path, body){
+    var r=await fetch(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok){ var e=new Error(reason(r.status)); e.status=r.status; throw e; }
+    return r;
+  }
   function toastSafe(m){ try{ if(typeof toast==='function') toast(m); }catch(e){} }
 
   function state(date){
@@ -4091,7 +4105,8 @@ function ordGroup(parsed){
       var r=await fetch(FDB+'/orders/'+brKey()+'/'+date+'.json?t='+Date.now());
       if(!r.ok) return;
       var d=await r.json();
-      if(d && d.o){ S.o=d.o; S.meta=d.meta||S.meta; saveLocal(); }
+      if(d && d.o){ S.o=d.o; S.meta=d.meta||null; okConf(); saveLocal(); }
+      else { S.o={}; S.meta=null; okConf(); saveLocal(); }
       render();
     }catch(e){}
   }
@@ -4224,6 +4239,8 @@ function ordGroup(parsed){
     ) : '';
     var wn=document.getElementById('ord-warn');
     if(wn){ wn.hidden=!S.warn; wn.textContent=S.warn; }
+    var en=document.getElementById('ord-err');
+    if(en){ en.hidden=!S.err; en.textContent=S.err; }
     var pulse=document.getElementById('ord-pulse');
     if(pulse){
       if(!list.length) pulse.hidden=true;
@@ -4271,48 +4288,71 @@ function ordGroup(parsed){
   }
 
   async function saveAll(date, meta, map){
-    S.date=date; S.meta=meta; S.o=map; saveLocal();
-    if(!FDB) return;
+    S.date=date; S.meta=meta; S.o=map;
+    if(!FDB){ okConf(); saveLocal(); return true; }
     try{
-      await fetch(FDB+'/orders/'+brKey()+'/'+date+'/meta.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)});
-      await fetch(FDB+'/orders/'+brKey()+'/'+date+'/o.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(map)});
-    }catch(e){}
+      await put(FDB+'/orders/'+brKey()+'/'+date+'.json',{meta:meta,o:map});
+      okConf(); saveLocal(); return true;
+    }catch(e){
+      S.err='مقدرتش أحفظ ملف الأوردرات: '+e.message;
+      render(); toastSafe(S.err);
+      return false;
+    }
   }
 
   async function tickItem(key, ix){
     var o=S.o[key]; if(!o||!o.items||!o.items[ix]) return;
     var it=o.items[ix]; if(it.it===false) return;
     var next=!itemArr(it);
+    var old=it.arr;
     it.arr={ v:next, at:Date.now(), by:who() };
     o.arrivedAt=Math.max(o.arrivedAt||0,it.arr.at);
-    saveLocal(); render();
-    if(!FDB) return;
+    render();
+    if(!FDB){ okConf(); saveLocal(); return; }
     try{
-      await fetch(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/items/'+ix+'/arr.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(it.arr)});
-    }catch(e){ toastSafe('محتاج نت لتسجيل الوصل'); }
+      await put(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/items/'+ix+'/arr.json',it.arr);
+      okConf(); saveLocal();
+    }catch(e){ it.arr=old||{v:false,at:0,by:null}; fail('مقدرتش أسجل الوصل: '+e.message); }
   }
   async function setState(key, v){
     var o=S.o[key]; if(!o) return;
     var w=who(), ts=Date.now();
+    var oldState=o.state, oldItems=JSON.parse(JSON.stringify(o.items));
     o.state={ v:v, at:ts, by:w };
     if(v!=='arr'){ o.items.forEach(function(it){ if(it.it!==false) it.arr={ v:false, at:0, by:null }; }); }
-    saveLocal(); render();
-    if(!FDB) return;
-    try{ await fetch(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/state.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o.state)}); }catch(e){ toastSafe('محتاج نت'); }
+    render();
+    if(!FDB){ okConf(); saveLocal(); return; }
+    try{ await put(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/state.json',o.state); okConf(); saveLocal(); }
+    catch(e){ o.state=oldState; o.items=oldItems; fail('مقدرتش أحفظ حالة الأوردر: '+e.message); }
   }
   async function tick(key){
     var o=S.o[key]; if(!o) return;
     var p=prodItems(o), all=p.length && p.every(itemArr);
     var w=who(), ts=Date.now(), next=!all;
+    var oldItems=JSON.parse(JSON.stringify(o.items));
     o.items.forEach(function(it){ if(it.it!==false) it.arr={ v:next, at:ts, by:w }; });
     o.arrivedAt=ts;
-    saveLocal(); render();
-    if(!FDB) return;
+    render();
+    if(!FDB){ okConf(); saveLocal(); return; }
     try{
-      await fetch(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/items.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(o.items)});
-    }catch(e){ toastSafe('محتاج نت لتسجيل الوصل'); }
+      await put(FDB+'/orders/'+brKey()+'/'+S.date+'/o/'+encodeURIComponent(key)+'/items.json',o.items);
+      okConf(); saveLocal();
+    }catch(e){ o.items=oldItems; fail('مقدرتش أسجل الوصل: '+e.message); }
   }
 
+  function ordConfirm(msg){
+    return new Promise(function(res){
+      var bg=document.createElement('div'); bg.className='modal-bg'; bg.id='ord-confirm';
+      bg.innerHTML='<div class="modal-box" role="dialog" aria-modal="true"><h3>تأكيد الفرع</h3>'+
+        '<div class="modal-sub" style="white-space:normal;line-height:1.7">'+msg+'</div>'+
+        '<div class="modal-acts"><button type="button" class="btn btn-p" id="ord-cf-ok">احفظ</button>'+
+        '<button type="button" class="btn btn-s" id="ord-cf-no">إلغاء</button></div></div>';
+      document.body.appendChild(bg);
+      function done(v){ try{ bg.remove(); }catch(e){} res(v); }
+      bg.querySelector('#ord-cf-ok').addEventListener('click',function(){ done(true); });
+      bg.querySelector('#ord-cf-no').addEventListener('click',function(){ done(false); });
+    });
+  }
   async function handleFile(file){
     if(!file) return;
     if(!/\.pdf$/i.test(file.name)){ toastSafe('ارفع ملف PDF بس'); return; }
@@ -4340,55 +4380,33 @@ function ordGroup(parsed){
       var meta={ date:parsed.date||S.date, file:file.name, at:Date.now(), by:w, branch:parsed.branch||'', branchKey:bk, lines:parsed.rows.length, qty:parsed.totalQty,
                  orders:grouped.length, ok:parsed.ok, flines:parsed.footer.lines, fqty:parsed.footer.qty };
       var day=parsed.date||curD();
-      if(bk!==brKey()){
-        S.warn='⚠️ الملف ده بتاع فرع '+(parsed.branch||'?')+'، وانت داخل بحساب فرع '+(brKey()==='zahraa'?'الزهراء':'الشرق')+'. مقدرتش أحفظه — سلم الملف لحد الفرع الصح.';
+      var acct=acctBr(), role=window.FB_ROLE||'admin';
+      if(role!=='admin' && bk!==acct){
+        S.warn='⚠️ الملف ده بتاع فرع '+brNameKey(bk)+'، وانت داخل بحساب فرع '+brNameKey(acct)+'. مش هينفع يتحفظ هنا — سلّمه لمدخل فرع '+brNameKey(bk)+'.';
         render();
         toastSafe('الملف لفرع تاني');
         return;
       }
+      if(role==='admin' && bk!==acct){
+        var okGo=await ordConfirm('الملف بتاع فرع '+brNameKey(bk)+'، وهيتحفظ في فرع '+brNameKey(bk)+' مش في الفرع اللي انت فاتحه.');
+        if(!okGo){ return; }
+      }
       S.warn='';
-      await saveAll(day, meta, map);
+      window.__ordBr=bk;
+      var saved=await saveAll(day, meta, map);
+      if(!saved){ return; }
       if(day && day!==curD()){
         var inp=$('#live-date');
         if(inp){ inp.value=day; inp.dispatchEvent(new Event('change',{bubbles:true})); }
       }
-      S.date=day; render();
+      S.date=day; S.meta=meta; S.o=map; render(); badge();
       notifyUpload(meta, w);
-      toastSafe('تم تحميل '+grouped.length+' أوردر');
+      if(bk!==acct){ toastSafe('اتحفظ في فرع '+brNameKey(bk)+' · '+grouped.length+' أوردر'); }
+      else { toastSafe('تم تحميل '+grouped.length+' أوردر'); }
     }catch(err){
       console.error('ord parse', err); toastSafe('مشكلة في قراءة الملف: '+(err&&err.message?err.message:''));
     }
   }
-
-  function nfMap(){ try{ return JSON.parse(localStorage.getItem('alsharq_ord_nf')||'{}'); }catch(e){ return {}; } }
-  async function notifyUpload(meta, w){
-    if(!FDB) return;
-    try{
-      var rec={ t:'upload', at:meta.at, day:meta.date, branch:(window.FB_BRANCH||'sharq'), to:'all', by:w,
-        n:meta.orders, lines:meta.lines, file:meta.file };
-      rec.read={}; rec.read[w.uid]=rec.at;
-      var r=await fetch(FDB+'/notifications.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
-      if(r.ok){
-        var j=await r.json();
-        if(j&&j.name){ var m=nfMap(); m[j.name]={ name:w.name, day:meta.date, n:meta.orders, at:meta.at }; try{ localStorage.setItem('alsharq_ord_nf',JSON.stringify(m)); }catch(e){} patchBell(); }
-      }
-    }catch(e){}
-  }
-  function patchBell(){
-    var m=nfMap(), ks=Object.keys(m);
-    if(!ks.length) return;
-    ks.forEach(function(k){
-      var row=document.querySelector('.nf-row[data-k="'+k+'"]'); if(!row||row.getAttribute('data-pp')) return;
-      row.setAttribute('data-pp','1');
-      var d=m[k];
-      var b=row.querySelector('.nf-h b'); if(b) b.textContent='رفع ملف أوردرات';
-      var sub=row.querySelector('.nf-sub'); if(sub) sub.innerHTML='<b>'+esc(d.name)+'</b> رفع ملف أوردرات '+dmy(d.at)+' · '+d.n+' أوردر';
-      var meta=row.querySelector('.nf-meta'); if(meta) meta.innerHTML='<span>'+esc(d.day||'')+'</span><i>·</i><span>'+hm(d.at)+'</span>';
-    });
-  }
-  try{
-    new MutationObserver(function(){ patchBell(); }).observe(document.documentElement,{childList:true,subtree:true});
-  }catch(e){}
 
   function showTab(t){
     S.tab=t;
@@ -4430,6 +4448,7 @@ function ordGroup(parsed){
         '<input type="file" id="ord-file" class="ord-filein" accept=".pdf,application/pdf">'+
       '</div>'+
       '<div id="ord-warn" class="ord-warn" hidden></div>'+
+      '<div id="ord-err" class="ord-warn" hidden></div>'+
       '<div id="ord-pulse" class="ord-pulse" hidden></div>'+
       '<div id="ord-check" class="ord-check" hidden></div>'+
       '<div class="ord-stats" id="ord-stats"></div>'+
@@ -4464,6 +4483,7 @@ function ordGroup(parsed){
     if(di) di.addEventListener('change',function(){ if(S.tab==='ord'){ S.date=null; S.loaded=false; state(curD()); render(); } badge(); });
     state(curD());
     render();
+    if(location.hash==='#orders' || /[?&]orders=1/.test(location.search)) showTab('ord');
   }
 
   try{
@@ -4471,10 +4491,156 @@ function ordGroup(parsed){
     if(typeof _sm==='function') window.setMode=function(){ var r=_sm.apply(this,arguments); if(S.tab==='ord') showTab('ord'); badge(); return r; };
   }catch(e){}
 
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
-  setTimeout(function(){ build(); if(S.tab==='ord') render(); badge(); }, 400);
-  setTimeout(function(){ build(); badge(); if(S.tab==='ord') render(); }, 1500);
-  setInterval(badge, 30000);
+  function bootSync(){
+    build();
+    var d=curD();
+    if(d && S.date!==d){ S.loaded=false; state(d); }
+    render(); badge();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bootSync); else bootSync();
+  setTimeout(bootSync, 400);
+  setTimeout(bootSync, 1500);
+  setTimeout(bootSync, 3000);
+  setInterval(function(){ bootSync(); }, 15000);
+
+
+  /* ===== Enter on numeric dialogs: same as tapping the dialog's primary button ===== */
+  (function(){
+    var LOCK={};
+    function enterish(e){
+      return e.key==='Enter'||e.code==='Enter'||e.code==='NumpadEnter'||e.keyCode===13||e.which===13;
+    }
+    function btnFor(box){
+      if(box.id==='batch-modal') return document.getElementById('bm-ok');
+      if(box.id==='expiry-modal') return document.getElementById('em-save');
+      return box.querySelector('.modal-acts .btn-p');
+    }
+    function handle(e){
+      var t=e.target;
+      if(!t||!t.tagName) return;
+      if(t.tagName!=='INPUT'&&t.tagName!=='TEXTAREA') return;
+      if(t.tagName==='INPUT'&&t.type==='date') return;
+      if(!enterish(e)) return;
+      var box=t.closest?t.closest('.modal-bg'):null;
+      if(!box||box.hidden) return;
+      if(e.type==='keydown'&&e.repeat){ e.preventDefault(); return; }
+      var btn=btnFor(box);
+      if(!btn) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var now=Date.now();
+      if(LOCK[box.id]&&now-LOCK[box.id]<400) return;
+      LOCK[box.id]=now;
+      btn.click();
+    }
+    document.addEventListener('keydown',handle,true);
+    document.addEventListener('keyup',handle,true);
+    document.addEventListener('beforeinput',function(e){ if(e.inputType==='insertLineBreak') handle(e); },true);
+  })();
+
+  /* ===== شيل سهم القائمة جنب عدد القسم ===== */
+  (function(){
+    var el=document.getElementById('trig-sec-cnt');
+    if(!el) return;
+    function fix(){
+      var t=el.textContent||'';
+      if(t.indexOf('\u25BE')>=0) el.textContent=t.replace(/\s*\u25BE\s*/g,'').trim();
+    }
+    try{ new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true}); }catch(e){}
+    fix();
+  })();
+})();
+
+/* ===== إشعار «رفع ملف أوردرات»: عنوان ونص وزر صح في القائمة وفي شاشة التفاصيل ===== */
+(function(){
+  'use strict';
+  var map={}, lastKey=null;
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function hm(ts){ try{ var d=new Date(ts),h=d.getHours(),m=d.getMinutes(); return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'ص':'م'); }catch(e){ return ''; } }
+  function dmy(ts){ try{ var d=new Date(ts); return d.getDate()+'/'+(d.getMonth()+1); }catch(e){ return ''; } }
+  function db(){ try{ return (typeof FB_DB!=='undefined'&&FB_DB)?FB_DB:(window.fbDbUrl?window.fbDbUrl():''); }catch(e){ return ''; } }
+  function brName(b){ return ({sharq:'الشرق',zahraa:'الزهراء'})[b||'sharq']||'الشرق'; }
+  function isAdmin(){ try{ return (window.FB_ROLE||'admin')==='admin'; }catch(e){ return true; } }
+  var INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>';
+
+  function pull(){
+    var D=db(); if(!D) return;
+    fetch(D+'/notifications.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d) return;
+      Object.keys(d).forEach(function(k){ var r=d[k]; if(r&&r.t==='upload') map[k]=r; });
+      patch();
+    }).catch(function(){});
+  }
+
+  function rowText(r){
+    return { title:'رفع ملف أوردرات',
+      sub:'<b>'+esc((r.by&&r.by.name)||'')+'</b> رفع ملف أوردرات · '+(r.n||0)+' أوردر · '+brName(r.branch),
+      meta:'<span>'+esc(r.day||'')+'</span><i>·</i><span>'+hm(r.at)+'</span>' };
+  }
+
+  function patchRows(){
+    Object.keys(map).forEach(function(k){
+      var row=document.querySelector('.nf-row[data-k="'+k+'"]'); if(!row) return;
+      var r=map[k], x=rowText(r);
+      var b=row.querySelector('.nf-h b'); if(b && b.textContent!==x.title) b.textContent=x.title;
+      var sub=row.querySelector('.nf-sub'); if(sub && sub.getAttribute('data-pp')!=='1'){ sub.innerHTML=x.sub; sub.setAttribute('data-pp','1'); }
+      var meta=row.querySelector('.nf-meta'); if(meta && meta.getAttribute('data-pp')!=='1'){ meta.innerHTML=x.meta; meta.setAttribute('data-pp','1'); }
+    });
+  }
+
+  function detailHtml(r){
+    var who=esc((r.by&&r.by.name)||''), br=brName(r.branch), t=hm(r.at), d=dmy(r.at);
+    return '<div class="nf-dhead"><span class="nf-flag" style="background:transparent;border-color:transparent;color:inherit">رفع ملف أوردرات</span><span class="nf-dtime">'+t+'</span></div>'+
+      '<div class="nf-item"><b>'+who+'</b></div>'+
+      '<div class="nf-figs">'+
+        '<div class="nf-fig"><span>الأوردرات</span><b>'+(r.n||0)+'</b></div>'+
+        '<div class="nf-fig"><span>الفرع</span><b>'+br+'</b></div>'+
+        '<div class="nf-fig"><span>اليوم</span><b>'+esc(r.day||'')+'</b></div>'+
+        '<div class="nf-fig"><span>الوقت</span><b>'+t+'</b></div>'+
+      '</div>'+
+      '<div class="nf-note">'+INFO+'<span>'+who+' رفع ملف أوردرات · '+(r.n||0)+' أوردر · '+br+' · '+d+' '+t+'</span></div>';
+  }
+
+  function patchDetail(){
+    var goto=document.getElementById('nf-goto'); if(!goto) return;
+    var r=map[lastKey]; if(!r) return;
+    var ttl=document.getElementById('nf-title'); if(ttl && ttl.textContent!=='رفع ملف أوردرات') ttl.textContent='رفع ملف أوردرات';
+    var body=document.getElementById('nf-body');
+    var card=body && body.querySelector('.nf-card');
+    if(card && card.getAttribute('data-pp')!=='1'){
+      card.innerHTML=detailHtml(r); card.setAttribute('data-pp','1');
+    }
+    var lbl=isAdmin()?'افتح منظور الإدارة':'افتح مدخل الجرد';
+    if(goto.textContent!==lbl) goto.textContent=lbl;
+  }
+
+  function patch(){ patchRows(); patchDetail(); }
+
+  function act(r){
+    try{ if(window.NF && NF.close) NF.close(); }catch(e){}
+    try{ var inp=document.getElementById('live-date'); if(inp&&r&&r.day){ inp.value=r.day; inp.dispatchEvent(new Event('change',{bubbles:true})); } }catch(e){}
+    if(isAdmin()){
+      if(typeof setMode==='function'){ try{ setMode('mgr'); }catch(e){} }
+      window.scrollTo(0,0);
+    } else {
+      if(typeof setMode==='function'){ try{ setMode('entry'); }catch(e){} }
+      else { try{ location.href='live.html'; }catch(e){} }
+      window.scrollTo(0,0);
+    }
+  }
+
+  document.addEventListener('click',function(e){
+    var row=e.target.closest && e.target.closest('.nf-row[data-k]');
+    if(row){ lastKey=row.getAttribute('data-k'); }
+    var g=e.target.closest && e.target.closest('#nf-goto');
+    if(g && map[lastKey]){
+      e.preventDefault(); e.stopImmediatePropagation();
+      act(map[lastKey]);
+    }
+  },true);
+
+  try{ new MutationObserver(function(){ patch(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  pull();
+  setInterval(function(){ if(Object.keys(map).length) patch(); else pull(); }, 2000);
 })();
 
 </script>

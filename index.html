@@ -1341,32 +1341,52 @@ html[data-p1="index"] .ord-day-pill{
 
 </style>
 <style id="alsharq-ia">
-#ia-bar{position:sticky;top:var(--ia-nv,0px);z-index:26;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid var(--ln);padding:8px 14px 9px;display:flex;flex-direction:column;gap:7px}
-#ia-bar + main{margin-top:18px!important}
-.ia-groups,.ia-pages{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.ia-groups::-webkit-scrollbar,.ia-pages::-webkit-scrollbar{display:none}
-.ia-g,.ia-p{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;cursor:pointer;white-space:nowrap;border-radius:999px;transition:background .18s,color .18s,border-color .18s}
-.ia-g{font-size:12.5px;font-weight:800;color:var(--mu);background:var(--card);border:1px solid var(--ln);padding:7px 13px}
-.ia-g:hover{background:var(--bg-2);color:var(--tx)}
-.ia-g.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 6px 16px -10px rgba(75,34,136,.9)}
-[data-theme="dark"] .ia-g.on{color:#14101F}
-.ia-p{font-size:12px;font-weight:700;color:var(--mu);background:var(--bg-2);border:1px solid transparent;border-radius:10px;padding:6px 12px}
-.ia-p:hover{color:var(--tx)}
-.ia-p.on{background:var(--p-soft-2);color:var(--p);border-color:rgba(122,70,206,.28)}
-.ia-p .nav-info{width:15px;height:15px;opacity:.55}
-.ia-p .nav-info.on{opacity:1;background:var(--p);color:#fff}
-#ia-pages:empty{display:none}
 html[data-p1="index"] #nv .nav-item-wrap{display:none}
 html[data-p1="index"] #nv-add{display:none!important}
 html[data-p1="index"] #nv{position:static;padding:6px 14px 4px;gap:8px;box-shadow:none;border-bottom:0;background:var(--card)}
 html[data-p1="index"] #nv button{font-size:12px;padding:6px 12px}
 html[data-p1="index"] #nv .nav-add{font-size:11.5px;padding:6px 12px;color:#fff!important;background:var(--p);border:0}
 [data-theme="dark"] html[data-p1="index"] #nv .nav-add{color:#14101F!important}
-.ia-dgrp{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--mu);padding:10px 4px 3px}
-.ia-dgrp:first-child{padding-top:2px}
-@media(min-width:901px){.ia-pages{flex-wrap:wrap;overflow:visible}}
-@media(max-width:520px){.ia-g .ia-ic{display:none}.ia-g{padding:6px 11px}}
-@media(max-width:900px){.ia-p .nav-info{display:none}#ia-bar{padding:7px 10px 8px;gap:6px}.ia-g{font-size:11.5px;padding:6px 9px;gap:4px}.ia-p{font-size:11.5px;padding:5px 10px}}
+.ia-dgrp{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--p);padding:11px 4px 4px;margin-top:6px;border-top:1px solid var(--ln)}
+.ia-dgrp:first-child{padding-top:2px;margin-top:0;border-top:0}
+
+.ia-menu-btn{display:none;align-items:center;gap:6px;font:inherit;font-size:11.5px;font-weight:800;color:#fff;background:var(--p);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+[data-theme="dark"] .ia-menu-btn{color:#14101F}
+@media(min-width:901px){html[data-p1="index"] #nv .ia-menu-btn{display:inline-flex;margin-inline-start:auto}}
+
+/* ---------- هيدر اللوحة: شريط واحد + سطر رفيع، والأرقام جواه ---------- */
+html[data-p1="index"] .hero .hero-top,
+html[data-p1="index"] .hero .hero-brand{display:none!important}
+html[data-p1="index"] .hero .wrap{padding-top:0}
+.ia-hdr{padding:8px 12px 0;color:#fff}
+.ia-hdr-bar{display:flex;align-items:center;gap:8px}
+.ia-hdr-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ia-hdr-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.08)}
+.ia-hdr-id b{font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.ia-hdr-branch{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ia-hdr-acts{display:flex;gap:6px;align-items:center}
+.ia-hdr-ic,.ia-hdr-acts #nf-bell{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative}
+.ia-hdr-acts #nf-bell svg{width:16px;height:16px}
+.ia-hdr-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.72);padding:6px 2px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
+.ia-hdr-meta span{white-space:nowrap}
+.ia-hdr-on{display:inline-flex;align-items:center;gap:4px}
+.ia-hdr-on i{width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block}
+.ia-hdr-on.off i{background:#f59e0b}
+.ia-upload{display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-size:12.5px;font-weight:800;margin:10px 12px 0}
+[data-theme="dark"] .ia-upload{color:#14101F}
+html[data-p1="index"] .hero{padding-top:0!important}
+
+</style>
+<style id="alsharq-idxorders">
+#home-orders-card .ho-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#home-orders-card .ho-n{background:var(--bg-2);border:1px solid var(--ln);border-radius:14px;padding:10px 6px;text-align:center}
+#home-orders-card .ho-n b{display:block;font-size:20px;font-weight:900;color:var(--p)}
+#home-orders-card .ho-n span{font-size:11px;color:var(--mu);font-weight:700}
+#home-orders-card .ho-t{font-size:11.5px;font-weight:800;color:var(--mu);margin-bottom:4px}
+#home-orders-card .ho-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--ln);font-size:12.5px;font-weight:700}
+#home-orders-card .ho-row:last-child{border-bottom:0}
+#home-orders-card .ho-row b{color:var(--p);font-weight:900}
+#home-orders-card .ho-empty{font-size:12.5px;color:var(--mu);font-weight:700;padding:8px 0}
 
 </style>
 </head><body>
@@ -8268,31 +8288,66 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
     document.documentElement.style.setProperty('--ia-nv', h + 'px');
   }
   function mount() {
-    if (document.getElementById('ia-bar')) { bar = document.getElementById('ia-bar'); pagesEl = document.getElementById('ia-pages'); render(); return; }
+    /* الهيدر: شريط واحد فوق + سطر رفيع، والأرقام جواه. مفيش صف مجموعات ولا صف صفحات. */
     var nv = document.getElementById('nv');
-    if (!nv) return;
-    bar = document.createElement('div');
-    bar.id = 'ia-bar';
-    bar.innerHTML = '<div class="ia-groups">' + G.map(function (g) {
-      return '<button type="button" class="ia-g" data-g="' + g.id + '"><span class="ia-ic">' + g.i + '</span>' + g.n + '</button>';
-    }).join('') + '</div><div class="ia-pages" id="ia-pages"></div>';
-    nv.insertAdjacentElement('afterend', bar);
-    pagesEl = document.getElementById('ia-pages');
-    bar.addEventListener('click', function (e) {
-      var inf = e.target.closest('.nav-info');
-      if (inf) { e.stopPropagation(); try { toggleInlineInfo(inf.dataset.info, bar); } catch (err) { } return; }
-      var g = e.target.closest('.ia-g');
-      if (g) {
-        var gid = g.dataset.g;
-        if (grpOf(cur()) !== gid) { var l = allow(pagesOf(gid)); if (l.length) { nav(l[0][0]); return; } }
-        render();
-        return;
+    if (nv) nv.style.display = 'none';
+    var hero = document.querySelector('header.hero');
+    if (!hero) return;
+    var wrap = hero.querySelector('.wrap') || hero;
+    if (!document.getElementById('ia-hdr')) {
+      var logo = hero.querySelector('.brand-logo');
+      var bar = document.createElement('div');
+      bar.id = 'ia-hdr'; bar.className = 'ia-hdr';
+      bar.innerHTML =
+        '<div class="ia-hdr-bar">' +
+          '<span class="ia-hdr-id">' + (logo ? '<img class="ia-hdr-logo" src="' + logo.src + '" alt="">' : '') + '<b>لوحة متابعة المنتجات</b></span>' +
+          '<span class="ia-hdr-branch" id="ia-hdr-branch">فرع ' + brName() + '</span>' +
+          '<span class="ia-hdr-acts" id="ia-hdr-acts"></span>' +
+        '</div>' +
+        '<div class="ia-hdr-meta">' +
+          '<span id="ia-hdr-period"></span>' +
+          '<span id="ia-hdr-upd"></span>' +
+          '<span class="ia-hdr-on" id="ia-hdr-on"><i></i><span>متصل</span></span>' +
+        '</div>';
+      wrap.insertBefore(bar, wrap.firstChild);
+      var mb = document.createElement('button');
+      mb.type = 'button'; mb.className = 'ia-hdr-ic'; mb.id = 'ia-hdr-menu'; mb.title = 'القائمة';
+      mb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+      mb.addEventListener('click', function () { try { if (typeof openMobDrawer === 'function') openMobDrawer(); } catch (e) { } });
+      document.getElementById('ia-hdr-acts').appendChild(mb);
+      // move upload out of header into content
+      var add = document.getElementById('open-add');
+      if (add) { add.className = 'ia-upload'; var main = document.querySelector('main'); if (main) main.parentNode.insertBefore(add, main); }
+      // install + admin into drawer
+      var acts = document.querySelector('.mob-d-acts');
+      var inst = document.getElementById('btn-install'), adm = document.getElementById('btn-enter-adm');
+      if (acts) {
+        if (inst) acts.appendChild(inst);
+        if (adm) acts.appendChild(adm);
+      } else {
+        if (inst) inst.style.display = 'none';
+        if (adm) adm.style.display = 'none';
       }
-      var p = e.target.closest('.ia-p');
-      if (p && p.dataset.ia) nav(p.dataset.ia);
-    });
-    setH(); render();
+      syncMeta();
+      setInterval(syncMeta, 800);
+    }
+    setH();
   }
+
+  function brName() {
+    try { var b = window.FB_BRANCH || 'sharq'; return ({ sharq: 'الشرق', zahraa: 'الزهراء' })[b] || 'الشرق'; } catch (e) { return 'الشرق'; }
+  }
+  function syncMeta() {
+    var chp = document.getElementById('chp'), upd = document.getElementById('last-upd-pill'), lp = document.getElementById('live-pill');
+    var p = document.getElementById('ia-hdr-period'), u = document.getElementById('ia-hdr-upd'), on = document.getElementById('ia-hdr-on');
+    if (p && chp) { var t = (chp.textContent || '').replace(/·\s*فرع\s*\S+/, '').trim(); if (p.textContent !== t) p.textContent = t; }
+    if (u && upd) { var v = (upd.hidden ? '' : (upd.textContent || '').trim()); if (u.textContent !== v) u.textContent = v; }
+    if (on && lp) { var ok = !lp.classList.contains('off'); on.classList.toggle('off', !ok); var s = on.querySelector('span'); if (s) { var lbl = ok ? 'متصل' : 'جاري الاتصال…'; if (s.textContent !== lbl) s.textContent = lbl; } }
+    // bell into header bar
+    var bell = document.getElementById('nf-bell'), slot = document.getElementById('ia-hdr-acts');
+    if (bell && slot && bell.parentNode !== slot) { slot.insertBefore(bell, slot.firstChild); bell.classList.add('ia-hdr-bell'); }
+  }
+
   function drawer() {
     grid = document.getElementById('mob-drawer-grid');
     if (!grid) return;
@@ -8373,6 +8428,149 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
   try{ new MutationObserver(function(){ patch(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
   pull();
   setInterval(function(){ if(Object.keys(map).length) patch(); else pull(); }, 2000);
+})();
+
+/* ===== إشعار «رفع ملف أوردرات»: عنوان ونص وزر صح في القائمة وفي شاشة التفاصيل ===== */
+(function(){
+  'use strict';
+  var map={}, lastKey=null;
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function hm(ts){ try{ var d=new Date(ts),h=d.getHours(),m=d.getMinutes(); return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'ص':'م'); }catch(e){ return ''; } }
+  function dmy(ts){ try{ var d=new Date(ts); return d.getDate()+'/'+(d.getMonth()+1); }catch(e){ return ''; } }
+  function db(){ try{ return (typeof FB_DB!=='undefined'&&FB_DB)?FB_DB:(window.fbDbUrl?window.fbDbUrl():''); }catch(e){ return ''; } }
+  function brName(b){ return ({sharq:'الشرق',zahraa:'الزهراء'})[b||'sharq']||'الشرق'; }
+  function isAdmin(){ try{ return (window.FB_ROLE||'admin')==='admin'; }catch(e){ return true; } }
+  var INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></svg>';
+
+  function pull(){
+    var D=db(); if(!D) return;
+    fetch(D+'/notifications.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d) return;
+      Object.keys(d).forEach(function(k){ var r=d[k]; if(r&&r.t==='upload') map[k]=r; });
+      patch();
+    }).catch(function(){});
+  }
+
+  function rowText(r){
+    return { title:'رفع ملف أوردرات',
+      sub:'<b>'+esc((r.by&&r.by.name)||'')+'</b> رفع ملف أوردرات · '+(r.n||0)+' أوردر · '+brName(r.branch),
+      meta:'<span>'+esc(r.day||'')+'</span><i>·</i><span>'+hm(r.at)+'</span>' };
+  }
+
+  function patchRows(){
+    Object.keys(map).forEach(function(k){
+      var row=document.querySelector('.nf-row[data-k="'+k+'"]'); if(!row) return;
+      var r=map[k], x=rowText(r);
+      var b=row.querySelector('.nf-h b'); if(b && b.textContent!==x.title) b.textContent=x.title;
+      var sub=row.querySelector('.nf-sub'); if(sub && sub.getAttribute('data-pp')!=='1'){ sub.innerHTML=x.sub; sub.setAttribute('data-pp','1'); }
+      var meta=row.querySelector('.nf-meta'); if(meta && meta.getAttribute('data-pp')!=='1'){ meta.innerHTML=x.meta; meta.setAttribute('data-pp','1'); }
+    });
+  }
+
+  function detailHtml(r){
+    var who=esc((r.by&&r.by.name)||''), br=brName(r.branch), t=hm(r.at), d=dmy(r.at);
+    return '<div class="nf-dhead"><span class="nf-flag" style="background:transparent;border-color:transparent;color:inherit">رفع ملف أوردرات</span><span class="nf-dtime">'+t+'</span></div>'+
+      '<div class="nf-item"><b>'+who+'</b></div>'+
+      '<div class="nf-figs">'+
+        '<div class="nf-fig"><span>الأوردرات</span><b>'+(r.n||0)+'</b></div>'+
+        '<div class="nf-fig"><span>الفرع</span><b>'+br+'</b></div>'+
+        '<div class="nf-fig"><span>اليوم</span><b>'+esc(r.day||'')+'</b></div>'+
+        '<div class="nf-fig"><span>الوقت</span><b>'+t+'</b></div>'+
+      '</div>'+
+      '<div class="nf-note">'+INFO+'<span>'+who+' رفع ملف أوردرات · '+(r.n||0)+' أوردر · '+br+' · '+d+' '+t+'</span></div>';
+  }
+
+  function patchDetail(){
+    var goto=document.getElementById('nf-goto'); if(!goto) return;
+    var r=map[lastKey]; if(!r) return;
+    var ttl=document.getElementById('nf-title'); if(ttl && ttl.textContent!=='رفع ملف أوردرات') ttl.textContent='رفع ملف أوردرات';
+    var body=document.getElementById('nf-body');
+    var card=body && body.querySelector('.nf-card');
+    if(card && card.getAttribute('data-pp')!=='1'){
+      card.innerHTML=detailHtml(r); card.setAttribute('data-pp','1');
+    }
+    var lbl=isAdmin()?'افتح منظور الإدارة':'افتح مدخل الجرد';
+    if(goto.textContent!==lbl) goto.textContent=lbl;
+  }
+
+  function patch(){ patchRows(); patchDetail(); }
+
+  function act(r){
+    try{ if(window.NF && NF.close) NF.close(); }catch(e){}
+    try{ var inp=document.getElementById('live-date'); if(inp&&r&&r.day){ inp.value=r.day; inp.dispatchEvent(new Event('change',{bubbles:true})); } }catch(e){}
+    if(isAdmin()){
+      if(typeof setMode==='function'){ try{ setMode('mgr'); }catch(e){} }
+      window.scrollTo(0,0);
+    } else {
+      if(typeof setMode==='function'){ try{ setMode('entry'); }catch(e){} }
+      else { try{ location.href='live.html'; }catch(e){} }
+      window.scrollTo(0,0);
+    }
+  }
+
+  document.addEventListener('click',function(e){
+    var row=e.target.closest && e.target.closest('.nf-row[data-k]');
+    if(row){ lastKey=row.getAttribute('data-k'); }
+    var g=e.target.closest && e.target.closest('#nf-goto');
+    if(g && map[lastKey]){
+      e.preventDefault(); e.stopImmediatePropagation();
+      act(map[lastKey]);
+    }
+  },true);
+
+  try{ new MutationObserver(function(){ patch(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  pull();
+  setInterval(function(){ if(Object.keys(map).length) patch(); else pull(); }, 2000);
+})();
+
+</script>
+<script id="alsharq-idxorders">
+(function(){
+  'use strict';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function db(){ try{ return (typeof FB_DB!=='undefined'&&FB_DB)?FB_DB:(window.fbDbUrl?window.fbDbUrl():''); }catch(e){ return ''; } }
+  function br(){ try{ return window.FB_BRANCH||'sharq'; }catch(e){ return 'sharq'; } }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function host(){
+    if(document.getElementById('home-orders-card')) return document.getElementById('home-orders-card');
+    var acts=document.getElementById('home-acts'); if(!acts) return null;
+    var sec=document.createElement('section');
+    sec.className='card rv in page-active'; sec.id='home-orders-card'; sec.setAttribute('data-page','home');
+    sec.innerHTML='<div class="two-head"><h2 style="margin:0">📦 أوردرات النهاردة</h2><a class="pb g ho-link" href="live.html#orders" style="padding:4px 10px;font-size:11.5px;text-decoration:none">افتح صفحة الأوردرات ←</a></div>'+
+      '<div id="ho-body" style="margin-top:8px"></div>';
+    acts.parentNode.insertBefore(sec, acts);
+    return sec;
+  }
+  function paint(){
+    var sec=host(); if(!sec) return;
+    var body=document.getElementById('ho-body'); if(!body) return;
+    var D=db(); if(!D){ body.innerHTML='<div class="ho-empty">—</div>'; return; }
+    fetch(D+'/orders/'+br()+'/'+today()+'.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.o||!Object.keys(d.o).length){ body.innerHTML='<div class="ho-empty">مفيش ملف أوردرات للنهاردة</div>'; return; }
+      var list=Object.keys(d.o).map(function(k){ return d.o[k]; });
+      var arr=0, items={}, total=0;
+      list.forEach(function(o){
+        var st=(o.state&&o.state.v)||'';
+        if(st==='cancel'||st==='post') return;
+        total++;
+        var p=(o.items||[]).filter(function(x){ return x.it!==false; });
+        var all=p.length && p.every(function(x){ return x.arr&&x.arr.v; });
+        if(all) arr++;
+        p.forEach(function(x){ var n=String(x.n||'').trim(); if(!n) return; items[n]=(items[n]||0)+(+x.q||0); });
+      });
+      var top=Object.keys(items).map(function(n){ return [n,items[n]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,5);
+      body.innerHTML='<div class="ho-nums">'+
+        '<div class="ho-n"><b>'+total+'</b><span>أوردر</span></div>'+
+        '<div class="ho-n"><b>'+(total-arr)+'</b><span>لسه</span></div>'+
+        '<div class="ho-n"><b>'+arr+'</b><span>وصل</span></div>'+
+        '</div>'+
+        '<div class="ho-top"><div class="ho-t">أكتر 5 أصناف بالكمية</div>'+
+        (top.length?top.map(function(t){ return '<div class="ho-row"><span>'+esc(t[0])+'</span><b>'+t[1]+'</b></div>'; }).join(''):'<div class="ho-empty">—</div>')+
+        '</div>';
+    }).catch(function(){ body.innerHTML='<div class="ho-empty">مقدرتش أقرا أوردرات النهاردة</div>'; });
+  }
+  function boot(){ host(); paint(); setTimeout(paint, 2500); setInterval(paint, 60000); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 
 </script>
