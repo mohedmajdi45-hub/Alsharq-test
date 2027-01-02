@@ -1200,43 +1200,43 @@ html[data-p1="index"] .over-tgt{unicode-bidi:isolate;direction:ltr;display:inlin
 html[data-p1="live"] .topbar{min-height:57px}
 
 /* ---------- فوق: خانة بحث واحدة نضيفة، وتحتها صف الفلاتر على طول ---------- */
-html[data-p1="live"] #entry-view .search-box{
+html[data-p1="live"] .search-box{
   height:44px;padding:0 13px;border-radius:14px;margin:0 0 10px;
   background:var(--card);border:1px solid var(--ln);
   box-shadow:0 1px 2px rgba(42,19,80,.04);
 }
-html[data-p1="live"] #entry-view .search-box input{font-size:13px;font-weight:600}
-html[data-p1="live"] #entry-view .filter-row{
+html[data-p1="live"] .search-box input{font-size:13px;font-weight:600}
+html[data-p1="live"] .filter-row{
   display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
   margin:0 0 10px;padding:0 0 2px;
   background:transparent;border:0;box-shadow:none;
   column-gap:6px;row-gap:0;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
-html[data-p1="live"] #entry-view .filter-row::-webkit-scrollbar{display:none}
+html[data-p1="live"] .filter-row::-webkit-scrollbar{display:none}
 html[data-p1="live"] #entry-view .sec-trigger-row{margin-bottom:8px;gap:7px}
 html[data-p1="live"] #entry-view .sec-trigger{height:36px;padding:0 12px;font-size:12.5px;font-weight:700;border-radius:12px}
 html[data-p1="live"] #entry-view .cmp-btn{height:36px;padding:0 10px;font-size:11.5px;border-radius:12px}
 html[data-p1="live"] #entry-view .sec-mini-bar{height:3px;margin:0 2px 7px}
-html[data-p1="live"] #entry-view .filter-row{
+html[data-p1="live"] .filter-row{
   position:relative;z-index:33;
   margin-bottom:0;padding:1px 0 3px;
   background:var(--bg);
   row-gap:5px;column-gap:5px;
 }
-html[data-p1="live"] #entry-view .fchip{font-size:10.5px;font-weight:700;padding:4px 9px;line-height:1.55}
+html[data-p1="live"] .fchip{font-size:10.5px;font-weight:700;padding:4px 9px;line-height:1.55}
 
 /* على الموبايل: شريط الفلاتر سطر واحد بيتسحب — مش مقصوص وكل الأزرار متاحة */
 @media(max-width:599px){
-  html[data-p1="live"] #entry-view .filter-row{
+  html[data-p1="live"] .filter-row{
     flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
     padding-bottom:2px;margin-bottom:4px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
     mask-image:linear-gradient(to left, transparent 0, #000 18px);
     -webkit-mask-image:linear-gradient(to left, transparent 0, #000 18px);
   }
-  html[data-p1="live"] #entry-view .filter-row::-webkit-scrollbar{display:none}
-  html[data-p1="live"] #entry-view .fchip{font-size:10px;padding:4px 8px;flex:0 0 auto}
+  html[data-p1="live"] .filter-row::-webkit-scrollbar{display:none}
+  html[data-p1="live"] .fchip{font-size:10px;padding:4px 8px;flex:0 0 auto}
 }
 
 /* ---------- ترويسة القسم: العنوان + العدد والمستهدف ---------- */
@@ -1266,14 +1266,14 @@ html[data-p1="live"] #entry-view .sec-done-btn{flex:0 0 auto;font-size:10.5px;pa
 
 /* الموبايل: نفس الترتيب، بمسافات أرفع */
 @media(max-width:599px){
-  html[data-p1="live"] #entry-view .search-box{height:42px;padding:0 11px;border-radius:13px;margin-bottom:9px}
-  html[data-p1="live"] #entry-view .search-box input{font-size:12.5px}
-  html[data-p1="live"] #entry-view .filter-row{margin-bottom:9px}
+  html[data-p1="live"] .search-box{height:42px;padding:0 11px;border-radius:13px;margin-bottom:9px}
+  html[data-p1="live"] .search-box input{font-size:12.5px}
+  html[data-p1="live"] .filter-row{margin-bottom:9px}
   html[data-p1="live"] #entry-view .sec-trigger-row{margin-bottom:6px}
   html[data-p1="live"] #entry-view .sec-trigger,
   html[data-p1="live"] #entry-view .cmp-btn{height:32px;font-size:11.5px}
   html[data-p1="live"] #entry-view .sec-mini-bar{height:3px;margin:0 2px 6px}
-  html[data-p1="live"] #entry-view .fchip{font-size:10px;padding:4px 9px;line-height:14px;flex:0 0 auto}
+  html[data-p1="live"] .fchip{font-size:10px;padding:4px 9px;line-height:14px;flex:0 0 auto}
   html[data-p1="live"] #entry-view .sec-head{
     flex-wrap:nowrap;gap:6px;padding:5px 2px 4px;
   }
@@ -1384,6 +1384,12 @@ html[data-p1="live"] #entry-view .exp-slot:empty{display:none}
 html[data-p1="live"] #entry-view .exp-wrap{margin-top:7px;padding:5px 8px 4px}
 html[data-p1="live"] #entry-view .req-banner{border-radius:12px;padding:8px 10px;margin-bottom:9px}
 html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;font-size:10.5px}
+
+/* ---------- رأس مدخل الجرد: البحث والفلاتر تحت الهيدر على طول ---------- */
+html[data-p1="live"] #entry-top{padding:8px 0 2px}
+html[data-p1="live"] #entry-top[hidden]{display:none!important}
+html[data-p1="live"] #entry-top .search-box{margin-bottom:8px}
+html[data-p1="live"] #entry-top .filter-row{margin-bottom:10px;padding:0 14px}
 
 
 </style>
@@ -1504,6 +1510,27 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
 </header>
 
 <main class="wrap">
+  <div class="entry-top" id="entry-top">
+<div class="search-box">
+      <span>🔎</span>
+      <input type="search" id="q" placeholder="ابحث باسم أي صنف (مثلاً: دوناتس، مولتن، كونو…)">
+      <button type="button" class="search-clear" id="q-clr" hidden>✕</button>
+    </div>
+    <div class="filter-row" id="flt-chips">
+      <button type="button" class="fchip act" data-f="all">الكل</button>
+      <button type="button" class="fchip" data-f="req">📣 مطلوب تعزيز</button>
+      <button type="button" class="fchip" data-f="todo">لسه فاضي</button>
+      <button type="button" class="fchip" data-f="unavail">⛔ غير متاح</button>
+      <button type="button" class="fchip" data-f="sup">📦 قلة توريد</button>
+      <button type="button" class="fchip" data-f="wk">📉 ضعف بيع</button>
+      <button type="button" class="fchip" data-f="ok">✅ محقق</button>
+      <button type="button" class="fchip" data-f="noend">⏳ ناقص آخر المدة</button>
+      <button type="button" class="fchip" data-f="exp_today">🔴 هينتهي اليوم</button>
+    <button type="button" class="fchip" data-f="exp_soon">🟠 قرب ينتهي</button>
+    <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
+    </div>
+  </div>
+
   <div class="sub-strip">
     <div class="date-wrap">
       <input type="date" id="live-date">
@@ -1555,26 +1582,7 @@ html[data-p1="live"] #entry-view .warn-line{margin-top:7px;border-radius:9px;fon
 
   <!-- ENTRY VIEW -->
   <section id="entry-view">
-    <div class="search-box">
-      <span>🔎</span>
-      <input type="search" id="q" placeholder="ابحث باسم أي صنف (مثلاً: دوناتس، مولتن، كونو…)">
-      <button type="button" class="search-clear" id="q-clr" hidden>✕</button>
-    </div>
-
-    <div class="filter-row" id="flt-chips">
-      <button type="button" class="fchip act" data-f="all">الكل</button>
-      <button type="button" class="fchip" data-f="req">📣 مطلوب تعزيز</button>
-      <button type="button" class="fchip" data-f="todo">لسه فاضي</button>
-      <button type="button" class="fchip" data-f="unavail">⛔ غير متاح</button>
-      <button type="button" class="fchip" data-f="sup">📦 قلة توريد</button>
-      <button type="button" class="fchip" data-f="wk">📉 ضعف بيع</button>
-      <button type="button" class="fchip" data-f="ok">✅ محقق</button>
-      <button type="button" class="fchip" data-f="noend">⏳ ناقص آخر المدة</button>
-      <button type="button" class="fchip" data-f="exp_today">🔴 هينتهي اليوم</button>
-    <button type="button" class="fchip" data-f="exp_soon">🟠 قرب ينتهي</button>
-    <button type="button" class="fchip" data-f="tiba">🚚 وارد طيبة</button>
-    </div>
-
+    
 
     <div class="sec-trigger-row">
       <button type="button" class="sec-trigger" id="btn-open-drawer">
@@ -4504,16 +4512,47 @@ function ordGroup(parsed){
   setInterval(function(){ bootSync(); }, 15000);
 
 
-  /* ===== Enter on numeric dialogs: same as tapping the dialog's primary button ===== */
+  /* ===== شريط البحث والفلاتر يظهر في وضع الجرد بس ===== */
+  (function(){
+    var ev=document.getElementById('entry-view'), et=document.getElementById('entry-top');
+    if(!ev||!et) return;
+    function sync(){ et.hidden=!!ev.hidden; }
+    try{ new MutationObserver(sync).observe(ev,{attributes:true,attributeFilter:['hidden']}); }catch(e){}
+    sync();
+  })();
+
+  /* ===== Enter = زرار الإضافة/الحفظ، في الكروت وفي كل النوافذ =====
+     كيبورد عربي وإنجليزي: key 13، وEnter / Go / Done / Next / Send / Search،
+     وbeforeinput insertLineBreak (أندرويد)، وkeypress. الـ handler متفوض على document
+     وبيدور على العناصر وقت الحدث، فبيشتغل بعد أي re-render. */
   (function(){
     var LOCK={};
+    var KEYS={Enter:1,Go:1,Done:1,Next:1,Send:1,Search:1,'إدخال':1};
     function enterish(e){
-      return e.key==='Enter'||e.code==='Enter'||e.code==='NumpadEnter'||e.keyCode===13||e.which===13;
+      var k=e.key||'';
+      if(KEYS[k]) return true;
+      if(e.code==='Enter'||e.code==='NumpadEnter') return true;
+      if(e.keyCode===13||e.which===13) return true;
+      return false;
     }
     function btnFor(box){
       if(box.id==='batch-modal') return document.getElementById('bm-ok');
       if(box.id==='expiry-modal') return document.getElementById('em-save');
+      if(box.id==='pass-modal') return document.getElementById('pm-ok');
+      if(box.id==='reply-modal') return document.getElementById('rm-ok');
       return box.querySelector('.modal-acts .btn-p');
+    }
+    function lockOk(k){
+      var now=Date.now();
+      if(LOCK[k]&&now-LOCK[k]<450) return false;
+      LOCK[k]=now; return true;
+    }
+    function cardField(t){
+      if(!t||t.tagName!=='INPUT') return null;
+      if(!t.dataset||!t.dataset.k||!t.dataset.f) return null;
+      if(t.closest&&t.closest('.modal-bg')) return null;
+      if(!t.closest||!t.closest('#cards')) return null;
+      return {key:t.dataset.k, field:t.dataset.f};
     }
     function handle(e){
       var t=e.target;
@@ -4521,20 +4560,50 @@ function ordGroup(parsed){
       if(t.tagName!=='INPUT'&&t.tagName!=='TEXTAREA') return;
       if(t.tagName==='INPUT'&&t.type==='date') return;
       if(!enterish(e)) return;
+      if(e.type==='keydown'&&e.repeat){ e.preventDefault(); return; }
+
+      /* 1) خانة في كارت الجرد: Enter = نفس زرار «+ دفعة» بنفس القيمة المكتوبة */
+      var cf=cardField(t);
+      if(cf){
+        if(cf.field==='e') return;                       /* «جرد آخر» مالوش زرار دفعة */
+        e.preventDefault(); e.stopImmediatePropagation();
+        if(!lockOk('card:'+cf.key+':'+cf.field)) return;
+        var val=String(t.value==null?'':t.value).trim();
+        try{
+          if(typeof openBatchModal==='function'){
+            openBatchModal(cf.key,cf.field);
+            if(val && parseFloat(val)>0){
+              var bi=document.getElementById('bm-inp');
+              if(bi){
+                bi.value=val;
+                try{ bi.dispatchEvent(new Event('input',{bubbles:true})); }catch(err){}
+                setTimeout(function(){
+                  var box=document.getElementById('batch-modal');
+                  var ok=document.getElementById('bm-ok');
+                  if(ok&&box&&!box.hidden) ok.click();
+                },60);
+              }
+            }
+          }
+        }catch(err){}
+        return;
+      }
+
+      /* 2) جوّه أي نافذة: Enter = الزرار الأساسي */
       var box=t.closest?t.closest('.modal-bg'):null;
       if(!box||box.hidden) return;
-      if(e.type==='keydown'&&e.repeat){ e.preventDefault(); return; }
       var btn=btnFor(box);
       if(!btn) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      var now=Date.now();
-      if(LOCK[box.id]&&now-LOCK[box.id]<400) return;
-      LOCK[box.id]=now;
+      if(!lockOk(box.id||'modal')) return;
       btn.click();
     }
     document.addEventListener('keydown',handle,true);
     document.addEventListener('keyup',handle,true);
-    document.addEventListener('beforeinput',function(e){ if(e.inputType==='insertLineBreak') handle(e); },true);
+    document.addEventListener('keypress',handle,true);
+    document.addEventListener('beforeinput',function(e){
+      if(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph') handle(e);
+    },true);
   })();
 
   /* ===== شيل سهم القائمة جنب عدد القسم ===== */

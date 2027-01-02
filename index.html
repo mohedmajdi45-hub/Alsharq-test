@@ -1359,12 +1359,14 @@ html[data-p1="index"] .hero .hero-top,
 html[data-p1="index"] .hero .hero-brand{display:none!important}
 html[data-p1="index"] .hero .wrap{padding-top:0}
 .ia-hdr{padding:8px 12px 0;color:#fff}
-.ia-hdr-bar{display:flex;align-items:center;gap:8px}
-.ia-hdr-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ia-hdr-bar{display:flex;align-items:center;gap:8px;min-width:0;width:100%}
+.ia-hdr-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;overflow:hidden}
 .ia-hdr-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.08)}
-.ia-hdr-id b{font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-.ia-hdr-branch{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.ia-hdr-acts{display:flex;gap:6px;align-items:center}
+.ia-hdr-id b{font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ia-hdr-branch{display:inline-flex;align-items:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;color:#fff;font-family:inherit;line-height:1.2;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+select.ia-hdr-branch{-webkit-appearance:none;appearance:none;cursor:pointer;padding-inline-end:20px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 6px center;background-size:11px 11px}
+select.ia-hdr-branch option{color:#2A1350;background:#fff}
+.ia-hdr-acts{display:flex;gap:6px;align-items:center;flex:0 0 auto;margin-inline-start:auto}
 .ia-hdr-ic,.ia-hdr-acts #nf-bell{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;position:relative}
 .ia-hdr-acts #nf-bell svg{width:16px;height:16px}
 .ia-hdr-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.72);padding:6px 2px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:6px}
@@ -1372,9 +1374,23 @@ html[data-p1="index"] .hero .wrap{padding-top:0}
 .ia-hdr-on{display:inline-flex;align-items:center;gap:4px}
 .ia-hdr-on i{width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block}
 .ia-hdr-on.off i{background:#f59e0b}
-.ia-upload{display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-size:12.5px;font-weight:800;margin:10px 12px 0}
+.ia-upload{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--p);color:#fff;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-size:13px;font-weight:800;margin:12px 12px 10px;width:calc(100% - 24px);box-sizing:border-box;line-height:1.3}
+html[data-p1="index"] .ia-strip-hidden{display:none!important}
+html[data-p1="index"] main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 [data-theme="dark"] .ia-upload{color:#14101F}
 html[data-p1="index"] .hero{padding-top:0!important}
+
+@media(max-width:400px){
+  .ia-hdr-id b{font-size:13px}
+  .ia-hdr-branch{font-size:10.5px;padding:4px 8px;max-width:42%}
+  select.ia-hdr-branch{padding-inline-end:18px;background-position:left 4px center;background-size:10px 10px}
+  .ia-hdr-ic,.ia-hdr-acts #nf-bell{width:30px;height:30px}
+  .ia-hdr{padding:7px 10px 0}
+}
+@media(max-width:365px){
+  .ia-hdr-logo{display:none}
+  .ia-hdr-id b{font-size:12.5px}
+}
 
 </style>
 <style id="alsharq-idxorders">
@@ -1387,6 +1403,7 @@ html[data-p1="index"] .hero{padding-top:0!important}
 #home-orders-card .ho-row:last-child{border-bottom:0}
 #home-orders-card .ho-row b{color:var(--p);font-weight:900}
 #home-orders-card .ho-empty{font-size:12.5px;color:var(--mu);font-weight:700;padding:8px 0}
+#home-orders-card .ho-note{font-size:11.5px;font-weight:700;color:var(--mu);background:var(--bg-2);border:1px dashed var(--ln);border-radius:10px;padding:6px 9px;margin-bottom:8px;line-height:1.5}
 
 </style>
 </head><body>
@@ -8298,10 +8315,19 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       var logo = hero.querySelector('.brand-logo');
       var bar = document.createElement('div');
       bar.id = 'ia-hdr'; bar.className = 'ia-hdr';
+      var brChip;
+      if (isAdmin()) {
+        brChip = '<select class="ia-hdr-branch" id="ia-hdr-branch" aria-label="الفرع">' +
+          '<option value="sharq"' + (brKey() === 'sharq' ? ' selected' : '') + '>فرع الشرق</option>' +
+          '<option value="zahraa"' + (brKey() === 'zahraa' ? ' selected' : '') + '>فرع الزهراء</option>' +
+          '</select>';
+      } else {
+        brChip = '<span class="ia-hdr-branch" id="ia-hdr-branch">فرع ' + brName() + '</span>';
+      }
       bar.innerHTML =
         '<div class="ia-hdr-bar">' +
           '<span class="ia-hdr-id">' + (logo ? '<img class="ia-hdr-logo" src="' + logo.src + '" alt="">' : '') + '<b>لوحة متابعة المنتجات</b></span>' +
-          '<span class="ia-hdr-branch" id="ia-hdr-branch">فرع ' + brName() + '</span>' +
+          brChip +
           '<span class="ia-hdr-acts" id="ia-hdr-acts"></span>' +
         '</div>' +
         '<div class="ia-hdr-meta">' +
@@ -8315,9 +8341,23 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       mb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
       mb.addEventListener('click', function () { try { if (typeof openMobDrawer === 'function') openMobDrawer(); } catch (e) { } });
       document.getElementById('ia-hdr-acts').appendChild(mb);
-      // move upload out of header into content
+      // move upload out of header into content (top of main, in flow — never under the bottom nav)
       var add = document.getElementById('open-add');
-      if (add) { add.className = 'ia-upload'; var main = document.querySelector('main'); if (main) main.parentNode.insertBefore(add, main); }
+      if (add) {
+        add.className = 'ia-upload';
+        var main = document.querySelector('main');
+        if (main) main.insertBefore(add, main.firstChild);
+      }
+      var sel = document.getElementById('ia-hdr-branch');
+      if (sel && sel.tagName === 'SELECT') {
+        sel.addEventListener('change', function () {
+          var v = sel.value;
+          if (v === brKey()) return;
+          try { localStorage.setItem('p1_branch', v); } catch (e) { }
+          location.reload();
+        });
+      }
+      hideBrandStrip();
       // install + admin into drawer
       var acts = document.querySelector('.mob-d-acts');
       var inst = document.getElementById('btn-install'), adm = document.getElementById('btn-enter-adm');
@@ -8332,6 +8372,35 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
       setInterval(syncMeta, 800);
     }
     setH();
+  }
+
+  function brKey() {
+    try { var b = window.FB_BRANCH || 'sharq'; return ({ sharq: 'sharq', zahraa: 'zahraa' })[b] || 'sharq'; } catch (e) { return 'sharq'; }
+  }
+  function isAdmin() {
+    try { return (window.FB_ROLE || 'admin') === 'admin'; } catch (e) { return true; }
+  }
+  /* شريط «كنترول الفروع» + سويتش الفرع اللي auth.js بيحطهم فوق الهيدر — بيتشالوا،
+     والفرع بيتنقل من شيب الفرع في الهيدر. */
+  function hideBrandStrip() {
+    function kill() {
+      var hero = document.querySelector('header.hero');
+      if (!hero) return;
+      var p = hero.parentNode;
+      if (!p) return;
+      Array.prototype.forEach.call(p.children, function (c) {
+        if (c === hero) return;
+        if (c.tagName !== 'DIV') return;
+        if (c.id) return;
+        if (!c.hasAttribute('data-kf-keep')) return;
+        if (c.querySelector('main,header,section')) return;
+        c.classList.add('ia-strip-hidden');
+        c.setAttribute('aria-hidden', 'true');
+      });
+    }
+    kill();
+    try { new MutationObserver(kill).observe(document.body, { childList: true, subtree: false }); } catch (e) { }
+    var n = 0, t = setInterval(function () { kill(); if (++n > 40) clearInterval(t); }, 250);
   }
 
   function brName() {
@@ -8530,7 +8599,13 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   function db(){ try{ return (typeof FB_DB!=='undefined'&&FB_DB)?FB_DB:(window.fbDbUrl?window.fbDbUrl():''); }catch(e){ return ''; } }
   function br(){ try{ return window.FB_BRANCH||'sharq'; }catch(e){ return 'sharq'; } }
-  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function isoOf(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function today(){ return isoOf(new Date()); }
+  function shift(iso,n){
+    try{ var p=iso.split('-').map(Number); var d=new Date(p[0],p[1]-1,p[2]+n); return isoOf(d); }catch(e){ return iso; }
+  }
+  function brName(k){ return k==='zahraa'?'الزهراء':'الشرق'; }
+  function dmy(iso){ try{ var p=iso.split('-'); return p[2]+'/'+p[1]; }catch(e){ return iso; } }
   function host(){
     if(document.getElementById('home-orders-card')) return document.getElementById('home-orders-card');
     var acts=document.getElementById('home-acts'); if(!acts) return null;
@@ -8541,33 +8616,59 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
     acts.parentNode.insertBefore(sec, acts);
     return sec;
   }
+  function readOne(D,branch,date){
+    return fetch(D+'/orders/'+branch+'/'+date+'.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.o||!Object.keys(d.o).length) return null;
+      return {branch:branch, date:date, data:d};
+    }).catch(function(){ return null; });
+  }
+  function candidates(){
+    var b1=br(), b2=(b1==='zahraa'?'sharq':'zahraa'), t=today();
+    var dates=[t, shift(t,1), shift(t,-1)];
+    var list=[];
+    dates.forEach(function(d){ list.push([b1,d]); });
+    dates.forEach(function(d){ list.push([b2,d]); });
+    return list;
+  }
   function paint(){
     var sec=host(); if(!sec) return;
     var body=document.getElementById('ho-body'); if(!body) return;
     var D=db(); if(!D){ body.innerHTML='<div class="ho-empty">—</div>'; return; }
-    fetch(D+'/orders/'+br()+'/'+today()+'.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
-      if(!d||!d.o||!Object.keys(d.o).length){ body.innerHTML='<div class="ho-empty">مفيش ملف أوردرات للنهاردة</div>'; return; }
-      var list=Object.keys(d.o).map(function(k){ return d.o[k]; });
-      var arr=0, items={}, total=0;
-      list.forEach(function(o){
-        var st=(o.state&&o.state.v)||'';
-        if(st==='cancel'||st==='post') return;
-        total++;
-        var p=(o.items||[]).filter(function(x){ return x.it!==false; });
-        var all=p.length && p.every(function(x){ return x.arr&&x.arr.v; });
-        if(all) arr++;
-        p.forEach(function(x){ var n=String(x.n||'').trim(); if(!n) return; items[n]=(items[n]||0)+(+x.q||0); });
+    var cands=candidates();
+    (function next(i){
+      if(i>=cands.length){
+        body.innerHTML='<div class="ho-empty">مفيش ملف أوردرات محفوظ للنهاردة ولا لليومين اللي حواليه</div>';
+        return;
+      }
+      readOne(D,cands[i][0],cands[i][1]).then(function(hit){
+        if(!hit){ next(i+1); return; }
+        render(body,hit);
       });
-      var top=Object.keys(items).map(function(n){ return [n,items[n]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,5);
-      body.innerHTML='<div class="ho-nums">'+
-        '<div class="ho-n"><b>'+total+'</b><span>أوردر</span></div>'+
-        '<div class="ho-n"><b>'+(total-arr)+'</b><span>لسه</span></div>'+
-        '<div class="ho-n"><b>'+arr+'</b><span>وصل</span></div>'+
-        '</div>'+
-        '<div class="ho-top"><div class="ho-t">أكتر 5 أصناف بالكمية</div>'+
-        (top.length?top.map(function(t){ return '<div class="ho-row"><span>'+esc(t[0])+'</span><b>'+t[1]+'</b></div>'; }).join(''):'<div class="ho-empty">—</div>')+
-        '</div>';
-    }).catch(function(){ body.innerHTML='<div class="ho-empty">مقدرتش أقرا أوردرات النهاردة</div>'; });
+    })(0);
+  }
+  function render(body,hit){
+    var d=hit.data, list=Object.keys(d.o).map(function(k){ return d.o[k]; });
+    var arr=0, items={}, total=0;
+    list.forEach(function(o){
+      var st=(o.state&&o.state.v)||'';
+      if(st==='cancel'||st==='post') return;
+      total++;
+      var p=(o.items||[]).filter(function(x){ return x.it!==false; });
+      var all=p.length && p.every(function(x){ return x.arr&&x.arr.v; });
+      if(all) arr++;
+      p.forEach(function(x){ var n=String(x.n||'').trim(); if(!n) return; items[n]=(items[n]||0)+(+x.q||0); });
+    });
+    var top=Object.keys(items).map(function(n){ return [n,items[n]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,5);
+    var isToday = hit.date===today() && hit.branch===br();
+    var lbl = isToday ? '' : '<div class="ho-note">مفيش ملف للنهاردة — دي أوردرات '+dmy(hit.date)+' · فرع '+brName(hit.branch)+'</div>';
+    body.innerHTML=lbl+'<div class="ho-nums">'+
+      '<div class="ho-n"><b>'+total+'</b><span>أوردر</span></div>'+
+      '<div class="ho-n"><b>'+(total-arr)+'</b><span>لسه</span></div>'+
+      '<div class="ho-n"><b>'+arr+'</b><span>وصل</span></div>'+
+      '</div>'+
+      '<div class="ho-top"><div class="ho-t">أكتر 5 أصناف بالكمية</div>'+
+      (top.length?top.map(function(t){ return '<div class="ho-row"><span>'+esc(t[0])+'</span><b>'+t[1]+'</b></div>'; }).join(''):'<div class="ho-empty">—</div>')+
+      '</div>';
   }
   function boot(){ host(); paint(); setTimeout(paint, 2500); setInterval(paint, 60000); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
